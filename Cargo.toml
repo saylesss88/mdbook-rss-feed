@@ -52,8 +52,8 @@ thiserror = "2.0.20"
 tempfile = { version = "3", default-features = false }
 
 [package.metadata.binstall]
-pkg-url = "https://github.com/saylesss88/mdbook-rss-feed/releases/download/v{ version }/mdbook-rss-feed{ target }.tar.gz"
-bin-dir = "mdbook-rss-feed{ target }/mdbook-rss-feed{ binary-ext }"
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }.tar.gz"
+bin-dir = "{ bin }{ binary-ext }"
 pkg-fmt = "tgz"
 
 [features]
