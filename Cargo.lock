@@ -190,7 +190,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "mdbook-rss-feed"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "atom_syndication",
  "jiff",
