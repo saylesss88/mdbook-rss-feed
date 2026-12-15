@@ -1,6 +1,6 @@
 //! Building RSS 2.0 feed pages from collected articles.
 
-use std::{collections::BTreeMap, path::Path, str::FromStr};
+use std::{collections::BTreeMap, convert, path::Path, result, str::FromStr};
 
 use rss::{Channel, Guid, Item, extension::Extension};
 
@@ -62,9 +62,9 @@ pub enum DefaultBehavior {
 }
 
 impl FromStr for DefaultBehavior {
-    type Err = std::convert::Infallible;
+    type Err = convert::Infallible;
     /// Parse from the string value in `book.toml`.
-    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
+    fn from_str(s: &str) -> result::Result<Self, Self::Err> {
         match s.trim() {
             "exclude-all" => Ok(Self::ExcludeAll),
             _ => Ok(Self::IncludeAll),

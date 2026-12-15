@@ -184,11 +184,11 @@ pub fn collect_articles(src_dir: &Path, strict: bool) -> Result<Vec<Article>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::json;
+    use serde_json::{Value, json};
     use std::fs;
-    use std::path::PathBuf;
+    use std::path::{Path, PathBuf};
 
-    fn chapter_item(name: &str, content: &str, path: &str) -> serde_json::Value {
+    fn chapter_item(name: &str, content: &str, path: &str) -> Value {
         json!({
             "Chapter": {
                 "name": name,
@@ -332,7 +332,7 @@ mod tests {
         assert_eq!(articles[0].path, "actual/source.md");
     }
 
-    fn write_temp_file(dir: &std::path::Path, name: &str, content: &str) -> PathBuf {
+    fn write_temp_file(dir: &Path, name: &str, content: &str) -> PathBuf {
         let path = dir.join(name);
         fs::write(&path, content).unwrap();
         path
